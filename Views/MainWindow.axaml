@@ -1,10 +1,61 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:LR4_AvaloniaProject.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="LR4_AvaloniaProject.Views.MainWindow"
-        Title="LR4_AvaloniaProject">
+        x:DataType="vm:MainViewModel"
+        Title="Lab 4: Word Filter"
+        Width="800" Height="500"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="#F0F2F5">
 
+    <Design.PreviewWith>
+        <vm:MainViewModel />
+    </Design.PreviewWith>
+
+    <StackPanel Margin="30" Spacing="15">
+        <TextBlock Text="Word Filter Tool" FontSize="24" FontWeight="Bold" Foreground="#1A202C"/>
+        
+        <StackPanel Spacing="5">
+            <TextBlock Text="Input Sentence:" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding InputSentence}" 
+                     Height="100" 
+                     AcceptsReturn="True" 
+                     TextWrapping="Wrap"
+                     Watermark="Type your sentence here..."/>
+        </StackPanel>
+
+        <StackPanel Spacing="5">
+            <TextBlock Text="Character to Filter:" FontWeight="SemiBold"/>
+            <TextBox Text="{Binding FilterChar}" 
+                     MaxLength="1" 
+                     Width="60" 
+                     HorizontalAlignment="Left"
+                     HorizontalContentAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <Button Content="Remove Words" 
+                    Command="{Binding ProcessSentenceCommand}"
+                    Background="#3182CE" Foreground="White"
+                    Padding="15,8" CornerRadius="4"/>
+            <Button Content="Clear" 
+                    Command="{Binding ClearCommand}"
+                    Padding="15,8" CornerRadius="4"/>
+        </StackPanel>
+
+        <Separator Margin="0,10"/>
+
+        <TextBlock Text="Result:" FontWeight="SemiBold"/>
+        <Border Background="White" 
+                CornerRadius="8" 
+                Padding="15" 
+                BorderBrush="#E2E8F0" 
+                BorderThickness="1">
+            <TextBlock Text="{Binding ResultMessage}" 
+                       TextWrapping="Wrap" 
+                       FontStyle="Italic"
+                       Foreground="#4A5568"/>
+        </Border>
+    </StackPanel>
 </Window>
